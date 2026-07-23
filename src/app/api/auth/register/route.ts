@@ -22,7 +22,7 @@ export async function POST(requset: Request) {
 
     if (exitsuser) {
       return NextResponse.json(
-        { error: "User alredy exists" },
+        { error: "User already exists" },
         { status: 400 },
       );
     }
@@ -37,7 +37,7 @@ export async function POST(requset: Request) {
 
     return NextResponse.json(
       {
-        message: "User craetd succsfly",
+        message: "User created successfully",
         user: { id: newUser._id, name: newUser.name, email: newUser.email },
       },
       { status: 201 },
@@ -49,9 +49,9 @@ export async function POST(requset: Request) {
             {status:400}
         )
     }
-   console.error("Registeration error")
+   console.error("Registration error:", error)
    return NextResponse.json(
-    {error:"Internal  Server Error"},
+    {error:"Internal Server Error"},
     {status:500}
    )
   }

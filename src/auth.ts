@@ -11,7 +11,7 @@ async function getUser(email: string) {
     const user = await User.findOne({ email }).select("+password");
     return user;
   } catch (error) {
-    console.error("faild to fetch user: ", error);
+    console.error("failed to fetch user: ", error);
     throw new Error("Failed to fetch user.");
   }
 }
@@ -59,12 +59,12 @@ export const { auth, signIn, signOut, handlers } = NextAuth({
       return token;
     },
 
-   async session({ session, token }) {
-  if (token?.sub && session.user) {
-    session.user.id = token.sub;
-  }
+    async session({ session, token }) {
+      if (token?.sub && session.user) {
+        session.user.id = token.sub;
+      }
 
-  return session;
-}
+      return session;
+    },
   },
 });

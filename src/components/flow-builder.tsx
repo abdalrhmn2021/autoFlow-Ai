@@ -25,7 +25,7 @@ import CustomNode from "@/components/workflow/custom-node";
 import { NodePicker } from "@/components/workflow/node-picker";
 import { NodeConfigPanel } from "@/components/workflow/node-config-panel";
 
-import { NODE_REGISTRY } from "@/lib/workflow/rigstery";
+import { NODE_REGISTRY } from "@/lib/workflow/registry";
 import { runFlowManually } from "@/app/dashboard/flows/[flowId]/actions";
 
 interface FlowBuilderProps {

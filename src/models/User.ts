@@ -1,17 +1,14 @@
-import { Select } from "@/components/ui/select";
 import mongoose , {Schema , model , models} from "mongoose";
-import { unique } from "next/dist/build/utils";
-import { email, string } from "zod";
 
-const UserScema=new Schema({
+const UserSchema=new Schema({
     name:{
         type:String,
-        require:[true,"Name is require"]
+        required:[true,"Name is required"]
     },
     email:{
         type:String,
         unique:true,
-        require:[true,"Email is require"]
+        required:[true,"Email is required"]
     },
     password:{
         type:String,
@@ -35,6 +32,6 @@ const UserScema=new Schema({
     }
 },{timestamps:true})
 
-const User = models.User || model("User",UserScema)
+const User = models.User || model("User",UserSchema)
 
 export default User;

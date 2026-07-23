@@ -49,7 +49,7 @@ const navItems = [
     icon: Zap,
   },
   {
-    href: "/dashboard/temblatets",
+    href: "/dashboard/templates",
     label: "Templates",
     icon: FileText,
   },

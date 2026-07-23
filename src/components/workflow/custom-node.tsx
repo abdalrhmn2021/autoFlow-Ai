@@ -1,12 +1,11 @@
 import { memo } from "react";
 import { Handle, Position, NodeProps } from "reactflow";
-import { NODE_REGISTRY } from "@/lib/workflow/rigstery";
+import { NODE_REGISTRY } from "@/lib/workflow/registry";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { cn } from "@/lib/utils";
 import { Play, Settings, AlertCircle } from "lucide-react";
-import { Select } from "@/components/ui/select";
 
 const CustomNode = ({ id, data, selected }: NodeProps) => {
   const nodeType = NODE_REGISTRY[data.type] || NODE_REGISTRY.webhook;
@@ -42,7 +41,7 @@ const CustomNode = ({ id, data, selected }: NodeProps) => {
                 e.stopPropagation();
                 data.onRun?.(id);
               }}
-              title="Run from hare"
+              title="Run from here"
             >
               <Play className="h-3 w-3 fill-current" />
             </Button>

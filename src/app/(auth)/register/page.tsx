@@ -33,19 +33,18 @@ import { signIn } from "next-auth/react";
 import { useRouter } from "next/navigation";
 
 import { useState } from "react";
-import { name } from "next/dist/server/ci-info";
 
 const formSchema = z.object({
   name: z.string().min(2, { message: "Name must be at least 2 characters" }),
   email: z.string().email(),
   password: z
     .string()
-    .min(6, { message: "Password must be last 6 characters" }),
+    .min(6, { message: "Password must be at least 6 characters" }),
 });
 
-export default function PageRigster() {
+export default function RegisterPage() {
   const router = useRouter();
-  const [Loding, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(false);
 
   const from = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -57,7 +56,7 @@ export default function PageRigster() {
       const res = await fetch("/api/auth/register", {
         method: "POST",
         headers: {
-          "Contant-type": "applicatoin/json",
+          "Content-Type": "application/json",
         },
         body: JSON.stringify(values),
       });
@@ -65,20 +64,20 @@ export default function PageRigster() {
       const data = await res.json();
 
       if (!res.ok) {
-        throw new Error(data.error || "Registration faild");
+        throw new Error(data.error || "Registration failed");
       }
 
-      toast.success("Account creatd success fully");
+      toast.success("Account created successfully");
 
       router.push("/login");
     } catch (error) {
       if (error instanceof Error) {
         toast.error(error.message);
       } else {
-        toast.error("Something went worng");
+        toast.error("Something went wrong");
       }
     } finally {
-      setLoading(true);
+      setLoading(false);
     }
   }
 
@@ -87,7 +86,7 @@ export default function PageRigster() {
     <div className="flex items-center justify-center min-h-screen bg-gray-100 dark:bg-gray-900">
       <Card className="w-87.5">
         <CardHeader>
-          <CardTitle>Rigster</CardTitle>
+          <CardTitle>Register</CardTitle>
           <CardDescription>
             Enter your email below to login to your account
           </CardDescription>
@@ -116,7 +115,7 @@ export default function PageRigster() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="@3" {...field} />
+                      <Input placeholder="you@example.com" {...field} />
                     </FormControl>
                   </FormItem>
                 )}
@@ -133,8 +132,8 @@ export default function PageRigster() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full cursor-pointer" disabled={Loding}>
-                {Loding ? "Creating account..." : "Creat account"}
+              <Button type="submit" className="w-full cursor-pointer" disabled={isLoading}>
+                {isLoading ? "Creating account..." : "Create account"}
               </Button>
             </form>
           </Form>

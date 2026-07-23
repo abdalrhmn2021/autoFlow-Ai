@@ -5,12 +5,9 @@ import { WorkflowNode, WorkflowEdge } from "@/lib/workflow/types";
 import { deductCredits } from "@/lib/billing/credits";
 import CreditTransaction from "@/models/CreditTransaction";
 import Flow from "@/models/Flow";
-import {Template} from "@/models/Temblates";
+import {Template} from "@/models/Template";
 import connectToDatabase from "@/lib/db";
 import { nanoid } from "nanoid";
-import { success } from "zod";
-import { sources } from "next/dist/compiled/webpack/webpack";
-import { Target } from "lucide-react";
 
 export async function cloneTemplateToFlow(templateId:string) {
     try{
@@ -56,7 +53,7 @@ export async function cloneTemplateToFlow(templateId:string) {
                 const newTarget= nodeIdMap.get(edges.target)
 
                 if(!newSource  || !newTarget){
-                    console.warn(`Skipping adge ${edges.id} due to missing source\targt`)
+                    console.warn(`Skipping edge ${edges.id} due to missing source/target`)
 
                     return null
                 }

@@ -1,4 +1,4 @@
-"use cleint";
+"use client";
 
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -18,7 +18,7 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { NODE_REGISTRY } from "@/lib/workflow/rigstery";
+import { NODE_REGISTRY } from "@/lib/workflow/registry";
 import React, { useEffect, useState } from "react";
 import { Node } from "reactflow";
 

@@ -43,7 +43,7 @@ const formSchema = z.object({
 
 export default function LoginPage() {
   const router = useRouter();
-  const [isLoding, setLoading] = useState(false);
+  const [isLoading, setLoading] = useState(false);
 
   const from = useForm<z.infer<typeof formSchema>>({
     resolver: zodResolver(formSchema),
@@ -62,14 +62,14 @@ export default function LoginPage() {
         redirect: false,
       });
       if (result?.error) {
-        toast.error("Invalid credentilals");
+        toast.error("Invalid credentials");
       } else {
         toast.success("Logged in successfully");
         router.push("/dashboard");
         router.refresh();
       }
     } catch (err) {
-      toast.error("Somting");
+      toast.error("Something went wrong");
     } finally {
       setLoading(false);
     }
@@ -95,7 +95,7 @@ export default function LoginPage() {
                   <FormItem>
                     <FormLabel>Email</FormLabel>
                     <FormControl>
-                      <Input placeholder="@3" {...field} />
+                      <Input placeholder="you@example.com" {...field} />
                     </FormControl>
                   </FormItem>
                 )}
@@ -112,8 +112,8 @@ export default function LoginPage() {
                   </FormItem>
                 )}
               />
-              <Button type="submit" className="w-full cursor-pointer" disabled={isLoding}>
-                {isLoding ? "Loding..." : "Login"}
+              <Button type="submit" className="w-full cursor-pointer" disabled={isLoading}>
+                {isLoading ? "Loading..." : "Login"}
               </Button>
             </form>
           </Form>
